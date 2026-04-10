@@ -7,9 +7,11 @@ resource "aws_instance" "logstash" {
   vpc_security_group_ids = var.vpc_security_group_ids
   associate_public_ip_address = var.associate_public_ip_address
   availability_zone = var.availability_zone
-  
+
   root_block_device {
     volume_type = var.root_volume_type
     volume_size = var.root_volume_size
   }
+
+  tags = var.tags
 }
